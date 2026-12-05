@@ -5,6 +5,7 @@ import {
   androidPhraseSeconds,
   charIndexToWordIndex,
   nextHighlightScale,
+  prepareTtsText,
   readingSpeechPhrases,
   speechPhrases,
   usesPhrasePlayback,
@@ -54,4 +55,18 @@ test('replacing the Name keeps one word, so the highlight stays on that word', (
   assert.equal(phrases[0].wordStart, 0);
   assert.match(phrases[0].text, /^וַיֹּאמֶר אֲדֹנָי /);
   assert.equal(charIndexToWordIndex(phrases[0].text, phrases[0].text.indexOf('אֲדֹנָי')), 1);
+});
+
+test('the Name is read as Adonai with any vowels, including prefixed forms', () => {
+  assert.equal(prepareTtsText('יְהוָה'), 'אֲדֹנָי');
+  assert.equal(prepareTtsText('יְהֹוָה'), 'אֲדֹנָי');
+  assert.equal(prepareTtsText('יהוה'), 'אֲדֹנָי');
+  assert.equal(prepareTtsText('יהוָה'), 'אֲדֹנָי');
+  assert.equal(prepareTtsText('יהֹוָה'), 'אֲדֹנָי');
+  assert.equal(prepareTtsText('יְיָ'), 'אֲדֹנָי');
+  assert.equal(prepareTtsText('לַיהוָה'), 'לַאֲדֹנָי');
+  assert.equal(prepareTtsText('בַּיהוָה'), 'בַּאֲדֹנָי');
+  assert.equal(prepareTtsText('טוֹב לְהוֹדוֹת לַיהוָה,'), 'טוֹב לְהוֹדוֹת לַאֲדֹנָי,');
+  assert.equal(prepareTtsText('וַיַּאֲמִינוּ בַּיהוָה'), 'וַיַּאֲמִינוּ בַּאֲדֹנָי');
+  assert.equal(prepareTtsText('יְהוּדָה'), 'יְהוּדָה');
 });

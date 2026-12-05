@@ -1,8 +1,19 @@
-/** The same spoken form the prayer player uses: the Name is read as Adonai. */
-const DIVINE_NAME_FOR_TTS = /יְהוָה|יְהֹוָה|יהוה|יְיָ/g;
+/** Combining marks (nikud and cantillation) that may sit on the Name. */
+const HEB_MARKS = '\\u0591-\\u05C7';
+
+/**
+ * The four letters of the Name with any marks between them, or the two-yod
+ * abbreviation. Prefixed forms such as לַיהוָה keep the prefix and become
+ * לַאֲדֹנָי. Judah (יְהוּדָה) does not match: a dalet sits between vav and he.
+ */
+const DIVINE_NAME_FOR_TTS = new RegExp(
+  `י[${HEB_MARKS}]*ה[${HEB_MARKS}]*ו[${HEB_MARKS}]*ה[${HEB_MARKS}]*|יְיָ`,
+  'g',
+);
 
 export const SPEECH_RATE = 0.5;
 
+/** The same spoken form the prayer player uses: the Name is read as Adonai. */
 export function prepareTtsText(text: string): string {
   return text.replace(DIVINE_NAME_FOR_TTS, 'אֲדֹנָי');
 }
